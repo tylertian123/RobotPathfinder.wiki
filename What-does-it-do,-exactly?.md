@@ -1,6 +1,5 @@
 This page outlines some of the key concepts used by RobotPathfinder. Understanding these concepts will help make the process of motion profiling much less confusing.
 
-# What does it do, exactly?
 RobotPathfinder is a *motion profiling* and *static path generation* library primarily targeted for use in the *FIRST* Robotics Competition, with Tank drive (aka Skid-Steer drive) robots. In a nutshell, it exists to help robots drive more accurately and much more efficiently in autonomous mode. 
 
 Driving autonomously can be a challenge. The only way to guarantee precision is to only drive in straight lines and turn in place, which is painfully inefficient. The robot has to speed up to drive a distance, and then come to a full stop again to turn, and repeat. RobotPathfinder does two things to avoid this problem: it generates a smooth and efficient path guided by a number of waypoints, and based on a number of constraints such as the maximum velocity and acceleration of the wheels, it creates a plan for the robot to accurately drive the generated path.
