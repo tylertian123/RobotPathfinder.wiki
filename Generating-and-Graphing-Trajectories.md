@@ -33,3 +33,22 @@ Finally, pass the `RobotSpecs` and `TrajectoryParams` into the constructor and c
 ```java
 TankDriveTrajectory trajectory = new TankDriveTrajectory(specs, params);
 ```
+
+## Graphing Trajectories
+Now that you have a trajectory, we can easily visualize what it's doing by using the utility class `robot.pathfinder.tools.Grapher`. This class has the `graphPath` and `graphTrajectory` methods, which graphs out a path or trajectory and returns a `JFrame`. **Note that this requires the fat jar (RobotPathfinder-VERSION-all.jar).**
+```java
+// Now that we have the trajectory, graph it using the Grapher utility class
+// The second parameter in these methods are the timestep between samples
+JFrame pathGraph = Grapher.graphPath(trajectory.getPath(), 0.01);
+JFrame trajectoryGraph = Grapher.graphTrajectory(trajectory, 0.01);
+// Since swing is not thread safe, the windows have to be shown on the EDT
+SwingUtilities.invokeLater(() -> {
+    // Set the default close operations for the frames
+    // By default they're DISPOSE_ON_CLOSE
+    pathGraph.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    trajectoryGraph.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    // The frames are only created, but not yet visible, so we show them here
+    pathGraph.setVisible(true);
+    trajectoryGraph.setVisible(true);	
+});
+```
