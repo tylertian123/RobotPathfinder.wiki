@@ -23,8 +23,8 @@ dependencies {
 With every release, there will be 2 Jars, one named `RobotPathfinder-VERSION.jar` and one named `RobotPathfinder-VERSION-all.jar`. The former is recommended for use on an FRC robot or a production environment. It only contains the dependencies required for the core functionality of the library, while the latter is a **fat jar**, which also contains dependencies for tools such as a grapher and visualizer application.
 
 ## Examples
-## Basic Trajectory Generation
-This example program uses a set of robot specifications and path parameters to generate a trajectory. The trajectory is then displayed using Swing and [JMathPlot](https://github.com/yannrichet/jmathplot). **This demo requires the fat jar (`RobotPathfinder-VERSION-all.jar`).**
+### Basic Trajectory Generation
+This example program uses a set of robot specifications and path parameters to generate a trajectory. The trajectory is then displayed using Swing and [JMathPlot](https://github.com/yannrichet/jmathplot). **This demo requires the fat jar (`RobotPathfinder-VERSION-all.jar`).** An in-depth explanation of this example can be found in the next pages.
 
 ```java
 import javax.swing.JFrame;
