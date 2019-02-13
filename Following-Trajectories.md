@@ -29,4 +29,33 @@ public static final DistanceSource R_DISTANCE_SOURCE = Robot.drivetrain::getRigh
 public static final TimestampSource TIMESTAMP_SOURCE = Timer::getFPGATimestamp;
 ```
 
-/\*\*\*\*\*\*\*\* Under Construction \*\*\*\*\*\*\*\*/
+Now, we create a follower by passing in the methods, and the PDVA constants:
+```java
+TankFollower follower = new TankFollower(trajectory, L_MOTOR, R_MOTOR, L_DISTANCE_SOURCE, R_DISTANCE_SOURCE, TIMESTAMP_SOURCE, 
+        GYRO, kV, kA, kP, kD, kDP);
+```
+
+Before we start the control loop, the follower needs to be initialized to signal the start of a control loop:
+```java
+follower.initialize();
+```
+
+Finally, we run the follower in a loop, until the trajectory finishes:
+```java
+while(follower.isRunning()) {
+    follower.run();
+    try {
+        Thread.sleep(5);
+    }
+    catch(InterruptedException e) {
+        e.printStackTrace();
+    }
+}
+```
+Note that if the follower is interrupted before it could finish, the method `robot.pathfinder.follower.TankFollower.stop()` must be called to stop the following.
+
+### Tuning PDVA Constants
+Tuning a control system can be a real pain. Fortunately, here are a few tips to get you started:
+* Start with the velocity feedforward term. Getting the value for this term is easy; just set it to be 1.0 divided by the maximum velocity of the wheels. (This is so that when the velocity is at the maximum, the motors also get set to the maximum output.)
+* Use the acceleration feedforward term and the proportional feedback term to lower the remaining error.
+* Adjust the derivative term as needed.
