@@ -56,8 +56,10 @@ Note that if the follower is interrupted before it could finish, the method `rob
 
 ### Tuning PDVA Constants
 Tuning a control system can be a real pain. Fortunately, here are a few tips to get you started:
+* Start tuning by using a straight trajectory. When you're done, move onto a curved trajectory.
 * Start with the velocity feedforward term. Getting the value for this term is easy; just set it to be 1.0 divided by the maximum velocity of the wheels. (This is so that when the velocity is at the maximum, the motors also get set to the maximum output.)
-* Use the acceleration feedforward term and the proportional feedback term to lower the remaining error.
+* Use the SmartDashboard or some other utility to graph out the errors (you can obtain them by calling the method `TankFollower.lastLeftError()` and `TankFollower.lastRightError()`). If the errors are higher when the robot is accelerating/decelerating, increase the acceleration feedforward.
+* Adjust the proportional feedback term to reduce the error.
 * Adjust the derivative term as needed.
 
 ## FRC Example
