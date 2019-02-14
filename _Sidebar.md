@@ -4,3 +4,4 @@
 * [Waypoints, Paths and Trajectories](https://github.com/Arctos6135/RobotPathfinder/wiki/Waypoints,-Paths-and-Trajectories)
 * [Generating and Graphing Trajectories](https://github.com/Arctos6135/RobotPathfinder/wiki/Generating-and-Graphing-Trajectories)
 * [Following Trajectories](https://github.com/Arctos6135/RobotPathfinder/wiki/Following-Trajectories)
+* [Trajectory Generation in Real Time](https://github.com/Arctos6135/RobotPathfinder/wiki/Trajectory-Generation-in-Real-Time)
