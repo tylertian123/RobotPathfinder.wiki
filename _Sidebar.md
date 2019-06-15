@@ -1,5 +1,7 @@
+# Home
 * [Home](https://github.com/Arctos6135/RobotPathfinder/wiki)
-# v2 (Legacy Support)
+# RobotPathfinder v3
+# RobotPathfinder v2 (Legacy Support)
 * [What does it do, exactly? (v2)](https://github.com/Arctos6135/RobotPathfinder/wiki/What-does-it-do,-exactly%3F-(v2))
 * [Quick Start (v2)](https://github.com/Arctos6135/RobotPathfinder/wiki/Quick-Start-(v2))
 * [Waypoints, Paths and Trajectories (v2)](https://github.com/Arctos6135/RobotPathfinder/wiki/Waypoints,-Paths-and-Trajectories-(v2))
